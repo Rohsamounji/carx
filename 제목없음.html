@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarX Mobile Shop</title>
+<style>
+  body {
+    background-color: #222222;
+    color: #fff;
+    font-family: 'Pretendard', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #ffa100;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #222222;
+    position: relative;
+  }
+  #menuBtn {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #222222;
+  }
+  /* 사이드 메뉴 */
+  #sideMenu {
+    position: fixed;
+    top: 0;
+    left: -200px;
+    width: 200px;
+    height: 100%;
+    background-color: #333;
+    transition: 0.3s;
+    padding-top: 60px;
+    z-index: 10;
+  }
+  #sideMenu a {
+    display: block;
+    color: #ffa100;
+    padding: 12px 20px;
+    text-decoration: none;
+  }
+  #sideMenu a:hover {
+    background-color: #444;
+  }
+  .section {
+    display: none;
+    padding: 15px;
+  }
+  .active {
+    display: block;
+  }
+  .item {
+    border: 1px solid #444;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+  .item button {
+    background-color: #ffa100;
+    border: none;
+    color: #222;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-left: 10px;
+    font-weight: bold;
+  }
+  .qty-btn {
+    background-color: #ffa100;
+    border: none;
+    color: #222;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-left: 5px;
+    width: 28px;
+    height: 28px;
+  }
+  #cart {
+    border-top: 2px solid #ffa100;
+    padding: 15px;
+  }
+  #buy {
+    background-color: #ffa100;
+    color: #222;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .notice {
+    background-color: #333;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: #ffa100;
+    font-weight: bold;
+  }
+  /* 카카오톡 로고 */
+  #kakao {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ffa100;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #kakao img {
+    width: 35px;
+    height: 35px;
+  }
+  /* 메인화면 */
+  #main {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  #main h2 {
+    color: #ffa100;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button id="menuBtn" onclick="toggleMenu()">☰</button>
+  🚘 CarX Mobile Shop
+</header>
+
+<!-- 사이드 메뉴 -->
+<div id="sideMenu">
+  <a href="#" onclick="showSection('account'); toggleMenu()">계정작업</a>
+  <a href="#" onclick="showSection('car'); toggleMenu()">차량작업</a>
+  <a href="#" onclick="showSection('notice'); toggleMenu()">공지</a>
+  <a href="#" onclick="showSection('intro'); toggleMenu()">상점소개</a>
+</div>
+
+<!-- 메인 -->
+<section id="main" class="section active">
+  <h2>최저가 카엑스 스트릿 작업소</h2>
+  <p>국내 유일/국내 최초 계정 리셀이 아닌 직접 제작으로 믿고 구매할수 있는곳!</p>
+  <p style="color:#ffa100;">왼쪽상단 탭버튼을 눌러 상품을 구매하세요!</p>
+</section>
+
+<!-- 차량작업 -->
+<section id="car" class="section">
+  <div class="item">🚗프리미엄 차량 - 4,500원 <button onclick="addCart('프리미엄 차량',4500)">담기</button></div>
+  <div class="item">🚗단종 차량 (F40, 벤, M3 웨건, M3 오픈카) - 6,500원 <button onclick="addCart('단종 차량',6500)">담기</button></div>
+  <div class="item">🚗글리치(속도 핵) - 5,500원 <button onclick="addCart('글리치(속도 핵)',5500)">담기</button></div>
+  <div class="item">🚗크리스마스 파츠 - 4,000원 <button onclick="addCart('크리스마스 파츠',4000)">담기</button></div>
+</section>
+
+<!-- 계정작업 -->
+<section id="account" class="section">
+  <div class="item">✅️골드 1.6B 충전 - 4,500원 <button onclick="addCart('골드 1.6B 충전',4500)">담기</button></div>
+  <div class="item">✅️실버 1.6B 충전 - 5,000원 <button onclick="addCart('실버 1.6B 충전',5000)">담기</button></div>
+  <div class="item">✅️50레벨(Max) - 4,700원 <button onclick="addCart('50레벨(Max)',4700)">담기</button></div>
+  <div class="item">✅️지도(⛰️산길+🏟트렉) - 6,000원 <button onclick="addCart('지도(산길+트렉)',6000)">담기</button></div>
+  <div class="item">✅️계정 보험 서비스(2개월) - 12,000원 <button onclick="addCart('계정 보험 서비스',12000)">담기</button></div>
+  <div class="item">✅️한국어 or 색깔 닉네임 - 4,500원 <button onclick="addCart('한국어 or 색깔 닉네임',4500)">담기</button></div>
+  <div class="item">✅️니트로 부스터 9999리터 - 45,000원 <button onclick="addCart('니트로 부스터 9999리터',45000)">담기</button></div>
+</section>
+
+<!-- 공지 -->
+<section id="notice" class="section">
+  <div class="notice">📢 공지내용 : 24시간 작업받습니다! </div>
+</section>
+
+<!-- 상점소개 -->
+<section id="intro" class="section">
+  <div class="notice">🏪 상점소개 : 최저가 카엑스 작업소는 국내 최초로 게임파일/툴을 자체 가공하여 직접 계정을 작업하는 업체입니다.  </div>
+</section>
+
+<!-- 장바구니 -->
+<section id="cart">
+  <h3>🛒 장바구니</h3>
+  <div id="cartItems">담긴 상품이 없습니다.</div>
+  <p id="total">총 결제 금액: 0원</p>
+  <p style="color:#ffa100;">해당 장바구니를 캡쳐해 연결되는 작업자 카카오톡으로 전송해주세요!</p>
+  <button id="buy" onclick="location.href='https://open.kakao.com/me/CarxKr'">💳 구매하기</button>
+</section>
+
+<!-- 카카오톡 로고 -->
+<a href="https://open.kakao.com/me/CarxKr" id="kakao">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/KakaoTalk_logo.svg" alt="KakaoTalk">
+</a>
+
+<script>
+  let total = 0;
+  let cart = {};
+
+  function toggleMenu() {
+    const menu = document.getElementById('sideMenu');
+    menu.style.left = menu.style.left === '0px' ? '-200px' : '0px';
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    // 장바구니 표시 제어
+    const cartEl = document.getElementById('cart');
+    if (id === 'notice' || id === 'intro' || id === 'main') cartEl.style.display = 'none';
+    else cartEl.style.display = 'block';
+  }
+
+  function addCart(name, price) {
+    if (!cart[name]) cart[name] = { qty: 1, price: price };
+    else cart[name].qty++;
+    renderCart();
+  }
+
+  function renderCart() {
+    const cartDiv = document.getElementById('cartItems');
+    cartDiv.innerHTML = '';
+    total = 0;
+    for (const item in cart) {
+      const cost = cart[item].price * cart[item].qty;
+      total += cost;
+      cartDiv.innerHTML += `
+        <div>
+          ${item} (${cart[item].qty}개) - ${cost.toLocaleString()}원
+          <button class="qty-btn" onclick="changeQty('${item}',1)">＋</button>
+          <button class="qty-btn" onclick="changeQty('${item}',-1)">－</button>
+        </div>
+      `;
+    }
+    if (Object.keys(cart).length === 0) cartDiv.innerHTML = '담긴 상품이 없습니다.';
+    document.getElementById('total').innerText = "총 결제 금액: " + total.toLocaleString() + "원";
+  }
+
+  function changeQty(name, delta) {
+    cart[name].qty += delta;
+    if (cart[name].qty <= 0) delete cart[name];
+    renderCart();
+  }
+
+  // 초기화
+  showSection('main');
+</script>
+
+</body>
+</html>
